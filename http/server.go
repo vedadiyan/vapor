@@ -151,6 +151,10 @@ func (r *request) Params() vapor.ParamStore {
 	return out
 }
 
+func (r *request) Protocol() string {
+	return r.Request.Header.Get("Content-Type")
+}
+
 func (r *request) Pattern() vapor.Pattern {
 	return r.pattern
 }

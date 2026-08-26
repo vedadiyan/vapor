@@ -20,6 +20,7 @@ type (
 		Method() string
 		Params() ParamStore
 		Pattern() Pattern
+		Protocol() string
 		QueryString() QueryString
 		Headers() KeyValue
 	}
@@ -27,14 +28,16 @@ type (
 		Content() []byte
 		Context() context.Context
 		Status() int
+		Protocol() string
 		Headers() KeyValue
 	}
 
 	response struct {
-		content []byte
-		ctx     context.Context
-		status  int
-		headers KeyValue
+		content  []byte
+		ctx      context.Context
+		status   int
+		headers  KeyValue
+		protocol string
 	}
 
 	ResponseOption func(*response)
@@ -90,6 +93,10 @@ func (r response) Headers() KeyValue {
 	return r.headers
 }
 
+func (r response) Protocol() string {
+	return ""
+}
+
 func WithContent(content []byte) ResponseOption {
 	return func(r *response) {
 		r.content = content
@@ -105,5 +112,11 @@ func WithHeaders(headers KeyValue) ResponseOption {
 func WithContext(ctx context.Context) ResponseOption {
 	return func(r *response) {
 		r.ctx = ctx
+	}
+}
+
+func WithProtocol(protocol string) ResponseOption {
+	return func(r *response) {
+		r.protocol = protocol
 	}
 }

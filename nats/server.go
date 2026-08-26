@@ -144,6 +144,10 @@ func (r *request) Params() vapor.ParamStore {
 	return getParams(r.Msg.Subject, r.tokens)
 }
 
+func (r *request) Protocol() string {
+	return r.Msg.Header.Get("X-Content-Type")
+}
+
 func (r *request) Pattern() vapor.Pattern {
 	return r.pattern
 }
