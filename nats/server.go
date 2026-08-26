@@ -145,7 +145,7 @@ func (r *request) Params() vapor.ParamStore {
 	return getParams(r.Msg.Subject, r.tokens)
 }
 
-func (r *request) Protocol() string {
+func (r *request) MimeType() string {
 	return r.Msg.Header.Get("X-Content-Type")
 }
 

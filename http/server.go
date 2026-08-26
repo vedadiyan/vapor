@@ -152,7 +152,7 @@ func (r *request) Params() vapor.ParamStore {
 	return out
 }
 
-func (r *request) Protocol() string {
+func (r *request) MimeType() string {
 	return r.Request.Header.Get("Content-Type")
 }
 
