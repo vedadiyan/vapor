@@ -110,7 +110,7 @@ func (srv *server) HandleFunc(pattern vapor.Pattern, fn func(vapor.Request) vapo
 				w.Header().Add(key, value)
 			}
 		}
-		w.Header().Set("Content-Type", res.Protocol())
+		w.Header().Set("Content-Type", res.ContentType())
 
 		w.WriteHeader(res.Status())
 		_, _ = w.Write(res.Content())
@@ -152,7 +152,7 @@ func (r *request) Params() vapor.ParamStore {
 	return out
 }
 
-func (r *request) MimeType() string {
+func (r *request) ContentType() string {
 	return r.Request.Header.Get("Content-Type")
 }
 

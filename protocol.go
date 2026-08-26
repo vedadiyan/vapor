@@ -20,7 +20,7 @@ type (
 		Method() string
 		Params() ParamStore
 		Pattern() Pattern
-		MimeType() string
+		ContentType() string
 		QueryString() QueryString
 		Headers() KeyValue
 	}
@@ -28,16 +28,16 @@ type (
 		Content() []byte
 		Context() context.Context
 		Status() int
-		Protocol() string
+		ContentType() string
 		Headers() KeyValue
 	}
 
 	response struct {
-		content  []byte
-		ctx      context.Context
-		status   int
-		headers  KeyValue
-		mimeType string
+		content     []byte
+		ctx         context.Context
+		status      int
+		headers     KeyValue
+		contentType string
 	}
 
 	ResponseOption func(*response)
@@ -71,8 +71,8 @@ func (kv KeyValue) Get(key string) string {
 	return strings.Join(kv[k], ",")
 }
 
-func NewResponse(status int, mimeType string, opts ...ResponseOption) Response {
-	out := &response{status: status, mimeType: mimeType, ctx: context.Background()}
+func NewResponse(status int, contentType string, opts ...ResponseOption) Response {
+	out := &response{status: status, contentType: contentType, ctx: context.Background()}
 	for _, opt := range opts {
 		opt(out)
 	}
@@ -93,8 +93,8 @@ func (r response) Headers() KeyValue {
 	return r.headers
 }
 
-func (r response) Protocol() string {
-	return r.mimeType
+func (r response) ContentType() string {
+	return r.contentType
 }
 
 func WithContent(content []byte) ResponseOption {

@@ -103,7 +103,7 @@ func (srv *server) HandleFunc(pattern vapor.Pattern, fn func(vapor.Request) vapo
 				}
 
 				out.Header.Add("X-Status", strconv.Itoa(res.Status()))
-				out.Header.Set("X-Content-Type", res.Protocol())
+				out.Header.Set("X-Content-Type", res.ContentType())
 
 				out.Data = res.Content()
 				_ = msg.RespondMsg(out)
@@ -145,7 +145,7 @@ func (r *request) Params() vapor.ParamStore {
 	return getParams(r.Msg.Subject, r.tokens)
 }
 
-func (r *request) MimeType() string {
+func (r *request) ContentType() string {
 	return r.Msg.Header.Get("X-Content-Type")
 }
 
