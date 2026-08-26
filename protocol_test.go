@@ -93,6 +93,7 @@ func TestNewResponse(t *testing.T) {
 
 	res := NewResponse(
 		201,
+		"application/json",
 		WithContent(content),
 		WithHeaders(headers),
 		WithContext(ctx),
@@ -135,6 +136,7 @@ func TestResponseOptions(t *testing.T) {
 
 	res := NewResponse(
 		204,
+		"text/plain",
 		WithContent(content),
 		WithHeaders(headers),
 		WithContext(ctx),

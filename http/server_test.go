@@ -32,9 +32,7 @@ func TestServerHandleFunc(t *testing.T) {
 
 		return vapor.NewResponse(
 			http.StatusOK,
-			vapor.WithHeaders(vapor.KeyValue{
-				"Content-Type": {"text/plain"},
-			}),
+			"text/plain",
 			vapor.WithContent([]byte("hello")),
 		)
 	})

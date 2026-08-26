@@ -62,9 +62,7 @@ func TestServerHandleFunc(t *testing.T) {
 
 		return vapor.NewResponse(
 			200,
-			vapor.WithHeaders(vapor.KeyValue{
-				"Content-Type": {"text/plain"},
-			}),
+			"text/plain",
 			vapor.WithContent([]byte("hello")),
 		)
 	})
@@ -101,8 +99,8 @@ func TestServerHandleFunc(t *testing.T) {
 		t.Fatalf("body = %q", reply.Data)
 	}
 
-	if reply.Header.Get("Content-Type") != "text/plain" {
-		t.Fatalf("content-type = %q", reply.Header.Get("Content-Type"))
+	if reply.Header.Get("X-Content-Type") != "text/plain" {
+		t.Fatalf("x-content-type = %q", reply.Header.Get("X-Content-Type"))
 	}
 
 	if reply.Header.Get("X-Status") != "200" {
@@ -168,6 +166,7 @@ func TestServerHandleFuncAfterListen(t *testing.T) {
 	if err := srv.HandleFunc(vapor.Pattern("hello"), func(r vapor.Request) vapor.Response {
 		return vapor.NewResponse(
 			200,
+			"text/plain",
 			vapor.WithContent([]byte("hello")),
 		)
 	}); err != nil {
@@ -312,6 +311,7 @@ func TestRequestRequiresReply(t *testing.T) {
 
 		return vapor.NewResponse(
 			200,
+			"text/plain",
 			vapor.WithContent([]byte("ok")),
 		)
 	})

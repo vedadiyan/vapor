@@ -15,6 +15,7 @@ func BenchmarkHandleFunc(b *testing.B) {
 	if err := srv.HandleFunc(vapor.Pattern("GET /users/:id"), func(r vapor.Request) vapor.Response {
 		return vapor.NewResponse(
 			http.StatusOK,
+			"text/plain",
 			vapor.WithContent([]byte("hello")),
 		)
 	}); err != nil {
@@ -172,6 +173,7 @@ func BenchmarkFullRequest(b *testing.B) {
 
 		return vapor.NewResponse(
 			http.StatusOK,
+			"text/plain",
 			vapor.WithContent([]byte("hello")),
 		)
 	}); err != nil {

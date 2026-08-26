@@ -110,6 +110,7 @@ func (srv *server) HandleFunc(pattern vapor.Pattern, fn func(vapor.Request) vapo
 				w.Header().Add(key, value)
 			}
 		}
+		w.Header().Set("Content-Type", res.Protocol())
 
 		w.WriteHeader(res.Status())
 		_, _ = w.Write(res.Content())

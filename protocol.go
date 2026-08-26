@@ -71,8 +71,8 @@ func (kv KeyValue) Get(key string) string {
 	return strings.Join(kv[k], ",")
 }
 
-func NewResponse(status int, opts ...ResponseOption) Response {
-	out := &response{status: status, ctx: context.Background()}
+func NewResponse(status int, protocol string, opts ...ResponseOption) Response {
+	out := &response{status: status, protocol: protocol, ctx: context.Background()}
 	for _, opt := range opts {
 		opt(out)
 	}
@@ -112,11 +112,5 @@ func WithHeaders(headers KeyValue) ResponseOption {
 func WithContext(ctx context.Context) ResponseOption {
 	return func(r *response) {
 		r.ctx = ctx
-	}
-}
-
-func WithProtocol(protocol string) ResponseOption {
-	return func(r *response) {
-		r.protocol = protocol
 	}
 }
