@@ -94,7 +94,7 @@ func (r response) Headers() KeyValue {
 }
 
 func (r response) Protocol() string {
-	return ""
+	return r.protocol
 }
 
 func WithContent(content []byte) ResponseOption {
