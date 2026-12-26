@@ -158,3 +158,37 @@ func TestResponseOptions(t *testing.T) {
 		t.Fatal("Context() does not return supplied context")
 	}
 }
+
+func TestKeyValueLiteralKeys(t *testing.T) {
+	kv := KeyValue{"Content-Type": {"text/plain"}}
+
+	if got := kv.Get("content-type"); got != "text/plain" {
+		t.Fatalf("Get() = %q", got)
+	}
+
+	kv.Add("content-type", "charset=utf-8")
+	if got := kv.Get("Content-Type"); got != "text/plain,charset=utf-8" || len(kv) != 1 {
+		t.Fatalf("after Add(): %v", kv)
+	}
+
+	kv = KeyValue{"X-Test": {"one"}}
+	kv.Set("x-test", "two")
+	if got := kv.Get("X-Test"); got != "two" || len(kv) != 1 {
+		t.Fatalf("after Set(): %v", kv)
+	}
+
+	kv = KeyValue{"X-Test": {"one"}}
+	kv.Remove("x-test")
+	if len(kv) != 0 {
+		t.Fatalf("after Remove(): %v", kv)
+	}
+}
+
+func TestNewResponseHeadersAreWritable(t *testing.T) {
+	for _, res := range []Response{NewResponse(200), NewResponse(200, WithHeaders(nil))} {
+		res.Headers().Add("X-Test", "value")
+		if got := res.Headers().Get("X-Test"); got != "value" {
+			t.Fatalf("Get() = %q", got)
+		}
+	}
+}
