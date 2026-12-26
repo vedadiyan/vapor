@@ -15,6 +15,6 @@ The maintainers listed in [MAINTAINERS.md](MAINTAINERS.md) form the security res
 
 ## Supported versions
 
-Vapor is pre-release software. Only the latest release receives fixes.
+Only the latest release receives fixes.
 
 The [security self-assessment](docs/security-self-assessment.md) describes the design and known risks.

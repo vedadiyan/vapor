@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-12-27
+
+### Changed
+
+- The documents describe version 1.0.0.
+
+## 1.0.0 - 2026-12-27
 
 ### Added
 

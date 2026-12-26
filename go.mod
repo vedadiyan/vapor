@@ -41,3 +41,6 @@ require (
 	golang.org/x/time v0.15.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260921155816-b14227669459 // indirect
 )
+
+// Use v1.1.0. The code is the same, but the documents describe a version that is not ready.
+retract v1.0.0

@@ -4,8 +4,6 @@ Vapor is a lightweight Go server abstraction designed to provide a common reques
 
 The goal is simple: **write application logic once and expose it through different protocols without coupling the application to a specific transport.**
 
-> **Status: Work in Progress**
-
 ## Goals
 
 Vapor is built around a few core goals:
@@ -411,25 +409,11 @@ To serve the same handler over another protocol, replace `http.New()` with `nats
 
 The application-level handler deals with Vapor's `Request` and `Response` types rather than a transport-specific API.
 
-## Still a Work in Progress
+## Status
 
-Vapor is **not production-ready**.
+Version 1.0.0 is the first release. Vapor follows [Semantic Versioning](https://semver.org), so breaking changes need a new major version. See [RELEASE.md](RELEASE.md).
 
-This repository is an active design and implementation project. The API and architecture are expected to evolve as the underlying ideas are tested and refined.
-
-Expect:
-
-- Breaking API changes.
-- Incomplete features.
-- Transport behavior that may change.
-- Changes to routing semantics.
-- Changes to request and response structures.
-- Changes to package organization.
-- Performance characteristics that have not yet been fully established.
-
-The current priority is getting the core abstractions and transport model right before committing to long-term API stability.
-
-If you use Vapor at this stage, expect to read the source code and adapt to changes.
+Vapor is a young project. Test it with your own workload before you depend on it.
 
 ## Roadmap
 
@@ -446,7 +430,7 @@ The roadmap is intentionally small. More transports may be added in the future i
 
 Contributions, ideas, and experimentation are welcome.
 
-Because the project is still evolving, larger architectural changes should be discussed before implementation. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Larger architectural changes should be discussed before implementation. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md). See also [governance](GOVERNANCE.md), [maintainers](MAINTAINERS.md), [releases](RELEASE.md), [security](SECURITY.md), [architecture](docs/architecture.md) and [adopters](ADOPTERS.md).
 
