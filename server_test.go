@@ -133,3 +133,29 @@ func TestPatternTokensIgnoresStaticColonPrefix(t *testing.T) {
 		t.Fatalf("Tokens() = %#v, want %#v", got, want)
 	}
 }
+
+func TestPatternRoute(t *testing.T) {
+	tests := []struct {
+		pattern Pattern
+		want    Route
+	}{
+		{"/", Route{TrailingSlash: true}},
+		{"GET /", Route{Method: "GET", TrailingSlash: true}},
+		{"/users/:id", Route{Segments: []string{"users", ":id"}}},
+		{"users/:id", Route{Segments: []string{"users", ":id"}}},
+		{"users.:id", Route{Segments: []string{"users", ":id"}}},
+		{"GET  /users/:id/", Route{Method: "GET", Segments: []string{"users", ":id"}, TrailingSlash: true}},
+		{"/robots.txt", Route{Segments: []string{"robots.txt"}}},
+	}
+
+	for _, tt := range tests {
+		got, err := tt.pattern.Route()
+		if err != nil {
+			t.Errorf("Route(%q) error = %v", tt.pattern, err)
+			continue
+		}
+		if !reflect.DeepEqual(got, tt.want) {
+			t.Errorf("Route(%q) = %#v, want %#v", tt.pattern, got, tt.want)
+		}
+	}
+}
